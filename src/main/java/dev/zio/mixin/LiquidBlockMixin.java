@@ -40,6 +40,9 @@ public class LiquidBlockMixin {
       BlockState blockState, BlockGetter level, BlockPos blockPos, CollisionContext collisionContext, CallbackInfoReturnable<VoxelShape> callback
    ) {
       Minecraft client = Minecraft.getInstance();
+      if (client.player == null) {
+         return;
+      }
       if (reach.isToggled()
          && reach.liquidPlaceSetting.getValue()
          && (client.player.getMainHandItem().getItem() instanceof BlockItem || client.player.getOffhandItem().getItem() instanceof BlockItem)) {
